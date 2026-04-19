@@ -8,7 +8,7 @@ export function generateNewWallet(){
 console.log("Mnemonic:", mnemonic);
 
 // 2. Generate Seed from Mnemonic
- const seed = bip39.mnemonicToSeedSync(mnemonic);
+const seed = bip39.mnemonicToSeedSync(mnemonic);
 
 // 3. Derive Keypair (using default derivation path)
 const path = `m/44'/501'/0'/0'`;
@@ -18,6 +18,9 @@ const keypair = Keypair.fromSeed(derivePath(path, seed.toString("hex")).key);
  const privateKey =keypair.secretKey.toBase64();
 
 
+
  return {mnemonic,publicKey,privateKey};
 
 }
+
+
