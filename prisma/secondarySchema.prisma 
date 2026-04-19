@@ -1,0 +1,16 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("SECONDARY_DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/secondary-client"  // different output!
+}
+
+model KeyShare {
+  id        String   @id @default(cuid())
+  chatId    String   @unique
+  share     String
+  createdAt DateTime @default(now())
+}

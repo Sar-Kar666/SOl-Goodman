@@ -230,11 +230,10 @@ bot.action("refresh_wallet", async (ctx) => {
       return ctx.answerCbQuery("User not found. Run /start again.");
     }
 
-    // 3. Generate the UI (this calls the RPC for the latest balance)
+
     const { text, options } = await messageUI(user);
-    // 4. THE MAGIC: Delete the old message and send a fresh one
-    // This bypasses the "Message is not modified" error
-    await ctx.deleteMessage().catch(() => {}); // catch ignore if already deleted
+
+    await ctx.deleteMessage().catch(() => {}); 
     
     await ctx.replyWithMarkdown(text, {
       ...options,
@@ -255,12 +254,12 @@ bot.action("transactions", async (ctx) => {
   const user = await prisma.user.findUnique({ where: { chatId: ctx.chat?.id.toString() } });
   if (!user) return;
 
-  // Typecasting is faster for constants, address() is better for user input
+
   const addr = address(user?.publicKey);
 
   try {
     const signatures = await rpc
-      .getSignaturesForAddress(addr, { limit: 5 }) // Increased limit to see more
+      .getSignaturesForAddress(addr, { limit: 6 }) 
       .send();
 
     if (signatures.length === 0) {
@@ -268,12 +267,12 @@ bot.action("transactions", async (ctx) => {
       return;
     }
 
-    // 1. Destructure and format each signature into a line of text
+
     const historyText = signatures.map((tx, index) => {
-      // Destructuring the properties from the transaction object
+
       const { signature, blockTime, err } = tx;
 
-      // Convert Unix timestamp to a readable string (if it exists)
+
       const date = blockTime 
         ? new Date(Number(blockTime) * 1000).toLocaleDateString() 
         : "Pending";
@@ -298,7 +297,6 @@ bot.action("transactions", async (ctx) => {
         is_disabled: true
       }
     });
-    console.log("Found signatures:", signatures.map(s => s.signature));
   } catch (error) {
     console.error("RPC Error:", error);
   }
